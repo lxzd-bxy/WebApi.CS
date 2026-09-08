@@ -1,4 +1,5 @@
 using System.Text;
+using System.Threading.RateLimiting;
 using LxzdBxy.Backend.Presentation.Interfaces;
 using LxzdBxy.Backend.Presentation.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -39,6 +40,21 @@ public static class DependencyInjection
         // {
         //     options.JsonSerializerOptions.Converters.Add(new StringTrimmerJsonConverter());
         // });
+
+        services.AddRateLimiter(options =>
+        {
+            options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: httpContext.User.Identity?.Name ?? httpContext.Request.Headers.Host.ToString(),
+                    factory: partition => new FixedWindowRateLimiterOptions
+                    {
+                        AutoReplenishment = true,
+                        PermitLimit = 10,
+                        QueueLimit = 0,
+                        Window = TimeSpan.FromMinutes(1)
+                    }));
+        });
+
 
         services.AddScoped<ICookieService, CookieService>();
         services.AddScoped<ErrorOrHandler>();

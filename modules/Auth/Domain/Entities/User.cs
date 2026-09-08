@@ -8,4 +8,5 @@ public class User
 
     [Required, MaxLength(255)]
     public string? Email { get; private set; }
+    public string? Role { get; private set; }
 }

@@ -3,7 +3,8 @@ using LxzdBxy.Backend.Infrastructure;
 using LxzdBxy.Backend.Presentation;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddApplication()
+builder.Services
+    .AddApplication()
     .AddInfrastructure(builder.Configuration)
     .AddWebService(builder.Configuration);
 

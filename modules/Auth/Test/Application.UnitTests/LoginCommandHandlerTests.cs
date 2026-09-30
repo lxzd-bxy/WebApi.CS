@@ -77,7 +77,6 @@ public class LoginCommandHandlerTests
     [Fact]
     public async Task Handle_UserNotFound_ReturnsUserNotFoundError()
     {
-        // Arrange
         var command = new LoginCommand("unknown@example.com", "any-password");
 
         _userRepoMock
